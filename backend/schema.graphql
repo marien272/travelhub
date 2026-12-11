@@ -1,0 +1,401 @@
+type Query {
+  me: MeType
+  trips(status: [String], search: String, startAfter: Date, startBefore: Date, country: String, owned: Boolean, orderBy: String, limit: Int, offset: Int): [TripType!]
+  trip(id: ID!): TripType
+  destinations(tripId: ID, city: String, country: String, limit: Int, offset: Int): [DestinationType!]
+  destination(id: ID!): DestinationType
+  destinationDetails(id: ID!): DestinationDetailsType
+  activities(destinationId: ID, tripId: ID, category: [String], dateAfter: Date, dateBefore: Date, minCost: Decimal, maxCost: Decimal, orderBy: String, limit: Int, offset: Int): [ActivityType!]
+  activity(id: ID!): ActivityType
+  participations(tripId: ID!): [ParticipationType!]
+  countryInfo(code: String!): CountryInfoType
+}
+
+type MeType {
+  id: ID!
+
+  """
+  Requis. 150 caractères maximum. Uniquement des lettres, nombres et les caractères « @ », « . », « + », « - » et « _ ».
+  """
+  username: String!
+  firstName: String!
+  lastName: String!
+  dateJoined: DateTime!
+  email: String!
+  bio: String!
+}
+
+"""
+The `DateTime` scalar type represents a DateTime
+value as specified by
+[iso8601](https://en.wikipedia.org/wiki/ISO_8601).
+"""
+scalar DateTime
+
+type TripType {
+  id: ID!
+  owner: MeType!
+  title: String!
+  description: String!
+  startDate: Date!
+  endDate: Date!
+  status: TripsTripStatusChoices!
+  coverImageUrl: String!
+  budget: Decimal
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  participations: [ParticipationType!]!
+  destinations: [DestinationType!]!
+  statusLabel: String
+  myRole: String
+  durationDays: Int
+  destinationsCount: Int
+  activitiesCount: Int
+  totalCost: Decimal
+  remainingBudget: Decimal
+}
+
+"""
+The `Date` scalar type represents a Date
+value as specified by
+[iso8601](https://en.wikipedia.org/wiki/ISO_8601).
+"""
+scalar Date
+
+"""An enumeration."""
+enum TripsTripStatusChoices {
+  """Brouillon"""
+  DRAFT
+
+  """Planifié"""
+  PLANNED
+
+  """En cours"""
+  ONGOING
+
+  """Terminé"""
+  COMPLETED
+
+  """Annulé"""
+  CANCELLED
+}
+
+"""The `Decimal` scalar type represents a python Decimal."""
+scalar Decimal
+
+type ParticipationType {
+  id: ID!
+  trip: TripType!
+  user: MeType!
+  role: TripsParticipationRoleChoices!
+  joinedAt: DateTime!
+  roleLabel: String
+}
+
+"""An enumeration."""
+enum TripsParticipationRoleChoices {
+  """Propriétaire"""
+  OWNER
+
+  """Éditeur"""
+  EDITOR
+
+  """Lecteur"""
+  VIEWER
+}
+
+type DestinationType {
+  id: ID!
+  trip: TripType!
+  city: String!
+  country: String!
+  countryCode: String!
+  arrivalDate: Date!
+  departureDate: Date!
+  latitude: Decimal
+  longitude: Decimal
+  notes: String!
+  imageUrl: String!
+  createdAt: DateTime!
+  activities: [ActivityType!]!
+  activitiesCount: Int
+  totalCost: Decimal
+}
+
+type ActivityType {
+  id: ID!
+  destination: DestinationType!
+  name: String!
+  description: String!
+  category: TripsActivityCategoryChoices!
+  date: Date!
+  startTime: Time
+  cost: Decimal!
+  createdAt: DateTime!
+  categoryLabel: String
+}
+
+"""An enumeration."""
+enum TripsActivityCategoryChoices {
+  """Culture"""
+  CULTURE
+
+  """Nature"""
+  NATURE
+
+  """Gastronomie"""
+  GASTRONOMY
+
+  """Sport"""
+  SPORT
+
+  """Magasinage"""
+  SHOPPING
+
+  """Vie nocturne"""
+  NIGHTLIFE
+
+  """Transport"""
+  TRANSPORT
+
+  """Autre"""
+  OTHER
+}
+
+"""
+The `Time` scalar type represents a Time value as
+specified by
+[iso8601](https://en.wikipedia.org/wiki/ISO_8601).
+"""
+scalar Time
+
+type DestinationDetailsType {
+  destination: DestinationType
+  location: LocationType
+  weather: WeatherType
+  country: CountryInfoType
+  summary: GenericScalar
+  sources: GenericScalar
+  errors: GenericScalar
+}
+
+type LocationType {
+  name: String
+  latitude: Float
+  longitude: Float
+  country: String
+  countryCode: String
+  region: String
+  timezone: String
+  population: Int
+  source: String
+}
+
+type WeatherType {
+  timezone: String
+  period: String
+  note: String
+  units: GenericScalar
+  current: CurrentWeatherType
+  daily: [DailyWeatherType]
+}
+
+"""
+The `GenericScalar` scalar type represents a generic
+GraphQL scalar value that could be:
+String, Boolean, Int, Float, List or Object.
+"""
+scalar GenericScalar
+
+type CurrentWeatherType {
+  time: String
+  temperature: Float
+  feelsLike: Float
+  humidity: Float
+  precipitation: Float
+  windSpeed: Float
+  weatherCode: Int
+  conditions: String
+}
+
+type DailyWeatherType {
+  date: String
+  conditions: String
+  weatherCode: Int
+  temperatureMax: Float
+  temperatureMin: Float
+  precipitation: Float
+  precipitationProbability: Float
+  windSpeedMax: Float
+}
+
+type CountryInfoType {
+  code: String
+  name: String
+  nativeName: String
+  capital: String
+  emoji: String
+  phonePrefix: String
+  continent: ContinentType
+  currency: String
+  currencies: [String]
+  languages: [LanguageType]
+}
+
+type ContinentType {
+  code: String
+  name: String
+}
+
+type LanguageType {
+  code: String
+  name: String
+  native: String
+}
+
+type Mutation {
+  tokenAuth(password: String!, username: String!): TokenAuth
+  refreshToken(refresh: String!): RefreshAccessToken
+  register(email: String!, firstName: String, lastName: String, password: String!, username: String!): Register
+  createTrip(input: TripInput!, itinerary: [ItineraryInput!]): CreateTrip
+  updateTrip(id: ID!, input: TripInput!): UpdateTrip
+  deleteTrip(id: ID!): DeleteTrip
+  duplicateTrip(id: ID!, startDate: Date, title: String): DuplicateTrip
+  createDestination(input: DestinationInput!): CreateDestination
+  updateDestination(id: ID!, input: DestinationInput!): UpdateDestination
+  deleteDestination(id: ID!): DeleteDestination
+  createActivity(input: ActivityMutationInput!): CreateActivity
+  updateActivity(id: ID!, input: ActivityMutationInput!): UpdateActivity
+  deleteActivity(id: ID!): DeleteActivity
+  addParticipant(role: String = "viewer", tripId: ID!, username: String!): AddParticipant
+  updateParticipantRole(id: ID!, role: String!): UpdateParticipantRole
+  removeParticipant(id: ID!): RemoveParticipant
+}
+
+type TokenAuth {
+  access: String
+  refresh: String
+  user: MeType
+}
+
+type RefreshAccessToken {
+  access: String
+}
+
+type Register {
+  user: MeType
+  errors: [FieldErrorType]
+}
+
+type FieldErrorType {
+  field: String
+  messages: [String]
+}
+
+type CreateTrip {
+  trip: TripType
+  errors: [FieldErrorType]
+}
+
+input TripInput {
+  title: String
+  description: String
+  startDate: Date
+  endDate: Date
+  status: String
+  budget: Decimal
+  coverImageUrl: String
+}
+
+input ItineraryInput {
+  city: String!
+  country: String!
+  arrivalDate: Date!
+  departureDate: Date!
+  notes: String
+  activities: [ActivityInput!]
+}
+
+input ActivityInput {
+  name: String
+  description: String
+  category: String
+  date: Date
+  startTime: Time
+  cost: Decimal
+}
+
+type UpdateTrip {
+  trip: TripType
+  errors: [FieldErrorType]
+}
+
+type DeleteTrip {
+  ok: Boolean
+}
+
+type DuplicateTrip {
+  trip: TripType
+}
+
+type CreateDestination {
+  destination: DestinationType
+  errors: [FieldErrorType]
+}
+
+input DestinationInput {
+  tripId: ID
+  city: String
+  country: String
+  arrivalDate: Date
+  departureDate: Date
+  notes: String
+  imageUrl: String
+}
+
+type UpdateDestination {
+  destination: DestinationType
+  errors: [FieldErrorType]
+}
+
+type DeleteDestination {
+  ok: Boolean
+}
+
+type CreateActivity {
+  activity: ActivityType
+  errors: [FieldErrorType]
+}
+
+input ActivityMutationInput {
+  name: String
+  description: String
+  category: String
+  date: Date
+  startTime: Time
+  cost: Decimal
+  destinationId: ID
+}
+
+type UpdateActivity {
+  activity: ActivityType
+  errors: [FieldErrorType]
+}
+
+type DeleteActivity {
+  ok: Boolean
+}
+
+type AddParticipant {
+  participation: ParticipationType
+  errors: [FieldErrorType]
+}
+
+type UpdateParticipantRole {
+  participation: ParticipationType
+  errors: [FieldErrorType]
+}
+
+type RemoveParticipant {
+  ok: Boolean
+}
