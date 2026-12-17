@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, MapPin, Wallet } from "lucide-react";
+import { CalendarDays, Luggage, MapPin, Wallet } from "lucide-react";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatDateRange, formatMoney } from "@/lib/utils";
@@ -16,7 +16,9 @@ export function TripCard({ trip }: { trip: Trip }) {
           {trip.cover_image_url ? (
             <Image src={trip.cover_image_url} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
           ) : (
-            <div className="flex h-full items-center justify-center text-4xl">🧳</div>
+            <div className="flex h-full items-center justify-center text-sky-700/40">
+              <Luggage className="size-10" aria-hidden />
+            </div>
           )}
         </div>
         <CardHeader>

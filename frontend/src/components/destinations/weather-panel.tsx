@@ -121,7 +121,7 @@ export function WeatherPanel({ destinationId }: { destinationId: string }) {
             <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
               <dt className="text-muted-foreground">Pays</dt>
               <dd className="font-medium">
-                {country.emoji} {country.name}
+                {country.name}
               </dd>
               <dt className="text-muted-foreground">Capitale</dt>
               <dd>{country.capital ?? "—"}</dd>

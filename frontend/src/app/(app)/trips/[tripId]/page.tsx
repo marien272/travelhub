@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { CalendarDays, ChevronLeft, MapPin, Pencil, Plus, Trash2, Users } from "lucide-react";
+import { CalendarDays, ChevronLeft, Luggage, MapPin, Pencil, Plus, Trash2, Users } from "lucide-react";
 
 import { createDestination } from "@/actions/destinations";
 import { deleteTrip } from "@/actions/trips";
@@ -129,7 +129,9 @@ export default async function TripPage({ params }: Params) {
           {trip.cover_image_url ? (
             <Image src={trip.cover_image_url} alt={`Image du voyage ${trip.title}`} fill priority sizes="100vw" className="object-cover" />
           ) : (
-            <div className="flex h-full items-center justify-center text-6xl">🧳</div>
+            <div className="flex h-full items-center justify-center text-sky-700/40">
+              <Luggage className="size-14" aria-hidden />
+            </div>
           )}
         </div>
         <div className="flex flex-col gap-4 p-5 md:flex-row md:items-start md:justify-between">

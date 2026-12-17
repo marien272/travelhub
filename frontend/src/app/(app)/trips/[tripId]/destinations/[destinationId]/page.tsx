@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CalendarDays, ChevronLeft, Pencil, Trash2 } from "lucide-react";
+import { CalendarDays, ChevronLeft, MapPin, Pencil, Trash2 } from "lucide-react";
 
 import { deleteDestination, updateDestination } from "@/actions/destinations";
 import { ActivityList } from "@/components/activities/activity-list";
@@ -42,7 +42,9 @@ export default async function DestinationPage({ params }: Params) {
           {destination.imageUrl ? (
             <Image src={destination.imageUrl} alt={`Photo de ${destination.city}`} fill sizes="280px" className="object-cover" />
           ) : (
-            <div className="flex h-full items-center justify-center text-5xl">📍</div>
+            <div className="flex h-full items-center justify-center text-sky-700/40">
+              <MapPin className="size-12" aria-hidden />
+            </div>
           )}
         </div>
         <div className="flex flex-col gap-3">

@@ -53,8 +53,8 @@ export default async function CountryPage({ params }: Params) {
       </Link>
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-3 text-2xl">
-            <span className="text-4xl">{country.emoji}</span> {country.name}
+          <CardTitle className="text-2xl">
+            {country.name}
           </CardTitle>
         </CardHeader>
         <CardContent>

@@ -69,7 +69,7 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-8">
       <PageHeader
-        title={`Bonjour ${user.first_name || user.username} 👋`}
+        title={`Bonjour ${user.first_name || user.username}`}
         description="Voici un aperçu de vos voyages TravelHub."
         actions={
           <>
